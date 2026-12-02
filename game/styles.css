@@ -1,0 +1,213 @@
+/* Compound Smith's look: a warm forge — dark iron, amber fire, cream paper.
+   Big letters, big tiles, readable at a glance when the screenshots shrink. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #1c1712;
+  color: #f5ead6;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 50% -10%, #5a3418 0%, transparent 60%),
+    #1c1712;
+}
+
+#app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+.panel {
+  background: #fff8ea;
+  color: #2b2118;
+  border: 3px solid #b97f2e;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+  padding: 28px 32px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  letter-spacing: 0.22em;
+  font-size: 13px;
+  font-weight: bold;
+  color: #9a5b12;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 44px;
+  line-height: 1.05;
+  color: #7a3f0e;
+}
+
+.tagline { font-size: 20px; line-height: 1.45; margin: 0 0 18px; }
+
+.example {
+  background: #f3e3c2;
+  border: 2px dashed #b97f2e;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.clue-demo { font-size: 21px; font-style: italic; margin: 0 0 10px; }
+
+.weld-demo { font-size: 26px; font-weight: bold; margin: 0; letter-spacing: 0.06em; }
+.weld-demo .part { color: #7a3f0e; }
+.weld-demo .plus, .weld-demo .equals { color: #9a5b12; margin: 0 8px; }
+.weld-demo .answer-word { color: #1d7a3a; }
+
+.rules { font-size: 17px; line-height: 1.55; margin: 0 0 16px; padding-left: 24px; }
+.rules li { margin-bottom: 6px; }
+
+.twist {
+  background: #e8f3e4;
+  border-left: 6px solid #1d7a3a;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+
+.controls { font-size: 15px; line-height: 1.5; margin: 0 0 18px; }
+
+.big-button {
+  display: block;
+  width: 100%;
+  padding: 15px 18px;
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: bold;
+  color: #fff8ea;
+  background: #b3541e;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #7a3f0e;
+}
+.big-button:hover:not(:disabled) { background: #c9662a; }
+.big-button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #7a3f0e; }
+.big-button:disabled { background: #a89a86; box-shadow: 0 4px 0 #7d7264; cursor: not-allowed; }
+
+.small-button {
+  padding: 11px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  color: #2b2118;
+  background: #f3e3c2;
+  border: 2px solid #b97f2e;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.small-button:hover:not(:disabled) { background: #ecd9ac; }
+.small-button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.foot { font-size: 14px; color: #6d5b44; margin: 16px 0 0; text-align: center; }
+
+/* ---- play screen ---- */
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  justify-content: space-between;
+  border-bottom: 2px solid #e3cfa5;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+.hud strong { color: #7a3f0e; }
+.timer { font-weight: bold; }
+.timer.low { color: #b3261e; }
+
+.clue-label { margin: 0 0 4px; letter-spacing: 0.2em; font-size: 13px; font-weight: bold; color: #9a5b12; }
+.clue { font-size: 27px; font-style: italic; line-height: 1.35; margin: 0 0 6px; }
+.word-length { font-size: 15px; color: #6d5b44; margin: 0 0 18px; }
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+  margin: 0 0 20px;
+  min-height: 58px;
+}
+.slot {
+  width: 46px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: #1d7a3a;
+  background: #fdf6e3;
+  border: 2px solid #b97f2e;
+  border-bottom-width: 5px;
+  border-radius: 8px;
+}
+.slot.filled { background: #e8f3e4; border-color: #1d7a3a; }
+
+.rack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 0 0 20px;
+  min-height: 58px;
+}
+.tile {
+  width: 48px;
+  height: 56px;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: bold;
+  color: #2b2118;
+  background: linear-gradient(#ffe9b0, #f2c96b);
+  border: 2px solid #9a5b12;
+  border-bottom-width: 5px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tile:hover:not(:disabled) { background: linear-gradient(#ffefc0, #f7d47e); }
+.tile:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+.tile.used { opacity: 0.25; cursor: default; }
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+.actions .forge { flex: 1 1 320px; }
+.actions .small-button { flex: 0 0 auto; }
+
+.feedback {
+  font-size: 19px;
+  line-height: 1.45;
+  text-align: center;
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f3e3c2;
+}
+.feedback.correct { background: #d9ecd2; color: #14532d; border: 2px solid #1d7a3a; }
+.feedback.wrong { background: #fbe3e0; color: #7a1f18; border: 2px solid #b3261e; }
+.feedback.timeout { background: #fbe3e0; color: #7a1f18; border: 2px solid #b3261e; }
+.feedback.hint { background: #e6eefb; color: #1e3a6e; border: 2px solid #3a5a9e; }
+.feedback strong { margin-left: 6px; }
+.next { margin-top: 16px; background: #1d7a3a; box-shadow: 0 4px 0 #14532d; }
+.next:hover:not(:disabled) { background: #238a44; }
+
+/* ---- end screen ---- */
+.final-score { font-size: 26px; margin: 0 0 8px; }
+.final-score strong { font-size: 40px; color: #7a3f0e; }
+.rank { font-size: 28px; font-weight: bold; color: #1d7a3a; margin: 0 0 6px; }
+.rank-blurb { font-size: 18px; font-style: italic; margin: 0 0 18px; }
+.tally { font-size: 18px; line-height: 1.7; margin: 0 0 18px; padding-left: 22px; }
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
